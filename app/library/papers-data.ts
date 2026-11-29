@@ -17233,12 +17233,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "textual",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "Online shopping sales are growing, leading to a need for systems that match product descriptions from different sources. This paper proposes a scalable framework designed to resolve entities, such as duplicate products, across multiple web sources. The authors use a blocking approach that employs model words to produce groups of items for comparison. They evaluated this method using millions of experiments on three large datasets covering consumer electronics and software products. The results show that their model words-based approach outperforms other approaches in most cases. Furthermore, testing with an imperfect similarity function found that model words-based blocking schemes provide the best blocks regarding F1-measure (a metric).",
   "focus": "This Information Fusion paper tackles entity resolution over Web product descriptions, where the same product appears with heterogeneous, noisy descriptions across sources. Its emphasis is scalability for this product-matching setting.",
   "borrow": "Product descriptions are a useful stress case for ERBOT's similarity stage: short, attribute-dense, and full of model numbers and units. We can borrow its product-data framing as a benchmark domain distinct from person-record linkage.",
   "fill": "A product-focused method leaves open how its techniques transfer to person and organization records, and how it behaves as catalogues update incrementally rather than arriving as a static snapshot. We can test cross-domain transfer and incremental product resolution in ERBOT.",
   "correct": "Scalability claims in product ER are usually demonstrated on specific retail corpora whose duplication patterns are unusually regular; performance may not carry to messier multi-source data with fewer shared tokens.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 573,
@@ -18543,12 +18544,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "Record linkage matches records across different datasets, often in medical research where privacy is required. To protect privacy, raw data values are replaced with pseudonyms, but existing methods often use Bloom filters, which are susceptible to attacks. This paper introduces a new scheme that creates more secure pseudonyms without needing extra security measures. It works as a direct replacement for many current schemes. The authors find this method allows similarity scores to be estimated from pseudonym pairs with very little error and known uncertainty.",
   "focus": "This paper presents a secure pseudonymization approach intended to support privacy-preserving probabilistic record linkage, published in the Journal of Information Security and Applications. It addresses how records can be pseudonymized so that probabilistic matching can proceed without exposing the underlying identifying values.",
   "borrow": "Pseudonymization as a separable privacy layer is a concrete design pattern for ERBOT: keep identifiers behind pseudonyms and run the probabilistic machinery on the pseudonymized side.",
   "fill": "The record leaves open how much linkage quality the pseudonymization costs at scale; we can measure precision and recall of pseudonymized versus plain probabilistic linkage on the same files to price the privacy layer.",
   "correct": "Pseudonymization alone does not make linkage privacy-preserving: pseudonyms remain vulnerable to frequency and linkage attacks, so the paper's framing should not be read as a complete privacy guarantee.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 617,
@@ -18776,12 +18778,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This paper addresses privacy concerns that prevent linking electronic health records across different organizations for data analysis. Existing solutions often fail to meet evolving research demands because of the risk of patient re-identification. The authors propose a framework that uses semantic methods to support access control policies and detect privacy leakage. By extending the eXtensible Access Control Markup Language with semantic capabilities, they show how finer-grained access control can be supported. They illustrate this through case studies involving diabetes data and urban research infrastructure networks.",
   "focus": "This paper proposes a semantic privacy-preserving framework for linking electronic health records, using semantic representations to support the linkage process while protecting patient privacy, published in Telematics and Informatics.",
   "borrow": "The semantic-layer idea is a design option for ERBOT's health-data cases: link on meaning-level representations rather than raw identifiers where regulation forbids sharing the identifiers themselves.",
   "fill": "The empirical privacy question is left open: whether semantic representations actually resist re-identification. We can attack-test such a representation before trusting it in a real linkage.",
   "correct": "Semantic abstraction can strip exactly the discriminating detail that linkage needs, so a framework demonstrated for feasibility may carry a recall cost that only shows up on difficult, error-heavy records.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 625,
@@ -19104,12 +19107,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "multi-source",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This research addresses linking sensitive information from multiple datasets while protecting privacy by avoiding direct data sharing. Existing methods often fail to find matches that exist in only some of the parties and struggle when dealing with large numbers of records. The authors propose new approaches that identify matches across any subset of parties by incrementally extending clusters from one party to the next. Testing on real-world datasets containing up to 26 parties validates that these protocols are efficient and significantly outperform previous methods in quality and scalability.",
   "focus": "This paper develops incremental clustering techniques for privacy-preserving record linkage involving more than two parties, so that clusters of matching records across several encoded databases can be built and updated incrementally rather than recomputed from scratch, published in Data & Knowledge Engineering.",
   "borrow": "Incremental multi-party clustering is the missing piece if ERBOT ever links more than two sources privately: adopt its update-instead-of-recompute stance for cluster maintenance.",
   "fill": "It leaves open how incremental cluster quality drifts as many updates accumulate compared with a full recomputation; we can measure that drift and define refresh triggers for when an incremental cluster set must be rebuilt.",
   "correct": "Multi-party PPRL assumes all parties follow the protocol honestly and that encodings are comparable across parties — assumptions that real multi-agency linkage, with heterogeneous data quality, often violates.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 636,
@@ -19398,12 +19402,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This paper addresses matching records across sensitive databases when unique identifiers are unavailable and privacy prevents sharing quasi-identifying information like names or addresses. Existing methods using bit vectors called Bloom filters to calculate similarities often fail to find true matches because they do not account for missing values in the data. The authors propose a new method that adapts this encoding based on identified patterns of missingness, assigning different weights to non-missing attributes within specific partitions. Testing on large real databases shows this approach substantially outperforms existing Bloom filter methods that ignore missing values or earlier approaches designed for missing data.",
   "focus": "This Information Systems paper studies privacy-preserving record linkage when the databases contain missing values, a common situation that degrades encoded comparisons. It aims to retain linkage accuracy under missingness rather than treating missing fields as simple disagreements.",
   "borrow": "ERBOT's privacy path can borrow its missing-value handling: encoded comparisons should model missingness explicitly instead of letting absent fields silently act as mismatches, which biases against poorer-quality records.",
   "fill": "The work leaves open how missing-value-aware PPRL behaves when missingness is not random — for example when one custodian systematically lacks a field — and how it composes with scalable blocking. We can test missing-not-at-random regimes and large-scale behavior in ERBOT.",
   "correct": "Accuracy gains demonstrated under the paper's missingness patterns may shrink when missingness correlates with the attributes that carry identifying information; the claim is conditional on how the missing values arise.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 646,
