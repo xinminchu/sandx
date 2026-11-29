@@ -7648,12 +7648,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This package addresses the problem of linking records found in streaming files. It performs this task using a method called recursive Bayesian updating. The tool allows users to return lists of all linked pairs, either directly or transitively. Users can select whether to use global indices or local file and record numbers for these matches.",
   "focus": "An R package (CRAN, 2022) implementing Bayesian streaming record linkage: linkage inference that updates as records arrive over time, rather than assuming a single static batch of files. As a software record it carries no abstract; the contribution is a working implementation of the streaming Bayesian linkage model.",
   "borrow": "Directly borrowable for ERBOT: a Bayesian streaming linkage implementation in R that we can use as a component or as a baseline when linkage must be maintained incrementally instead of recomputed from scratch.",
   "fill": "The package addresses the streaming linkage model itself; combining it with blocking for very large files, and propagating linkage uncertainty into downstream analysis of the linked data, are left to the user — integration work we can do and evaluate in ERBOT.",
   "correct": "A package listing provides no accuracy or runtime evidence, and streaming linkage quality depends on how well the model's assumptions fit the arrival process and drift in the data, which the record does not document.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 257,
@@ -8849,12 +8850,13 @@ export const PAPERS: Paper[] = [
   "supervision": "supervised",
   "dataType": "textual",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This paper addresses author name ambiguity in digital libraries, where records may confuse the same author or different authors with similar names. Existing methods rely on predefined features based on expert knowledge, which often work well only on specific datasets. The authors propose a new approach using deep neural networks, defined as neural networks with many layers, to automatically learn features instead of relying on manual expert selection. They tested this method on a dataset containing Vietnamese author names and found it significantly outperformed other methods using predefined feature sets. Specifically, the proposed method achieved 99.31% accuracy and reduced prediction error rates by 62.3% compared to previous approaches.",
   "focus": "Tran, Huynh and Do apply a deep neural network to author name disambiguation, learning representations of author records to separate same-name authors in bibliographic data. Published in 2014, it is an early use of deep learning for this disambiguation task.",
   "borrow": "Learned representations for author records, rather than hand-crafted similarity features alone, anticipate the embedding features ERBOT can compute for its classification stage.",
   "fill": "The paper predates modern pre-trained language models; re-testing its premise with current embeddings, and on non-English author names, is work left open.",
   "correct": "Deep models for disambiguation need substantial labeled training data, which is precisely what most libraries lack; reported gains may shrink where training labels are thin or noisy.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 297,
@@ -9105,12 +9107,13 @@ export const PAPERS: Paper[] = [
   "supervision": "supervised",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This paper addresses entity resolution, a data cleaning problem that involves identifying and merging duplicate records representing the same real-world objects. The work integrates machine learning classifiers with matching dependencies to specify similarity conditions for merging records. It also uses a declarative language called LogiQL, which is an extended form of Datalog supported by the LogicBlox platform, to handle data processing and enforce these rules. The text explains that traditional blocking methods can miss duplicates due to errors, so they consider collective blocking where records for different entities influence each other's grouping.",
   "focus": "ERBlox combines matching dependencies — declarative rules that state when records must match — with machine learning for entity resolution, published in the International Journal of Approximate Reasoning (2017). The record carries no abstract, so the specific architecture and evaluation cannot be summarized from the metadata alone.",
   "borrow": "The combination itself is the borrow: ERBOT can let declarative matching rules act as constraints or features alongside a learned classifier, so domain knowledge enters the pipeline explicitly instead of being rediscovered from labels.",
   "fill": "A rule-plus-learning hybrid from 2017 leaves the scale question open: how rule checking and dependency-driven merging behave on very large, noisy files is exactly what an R implementation at ERBOT's target scale can test and report.",
   "correct": "Matching dependencies presuppose that correct rules can be written for the domain; where rules are incomplete or slightly wrong, they can force false merges with more confidence than a purely statistical classifier would — the approach's strength is also its brittleness.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 305,
@@ -9259,12 +9262,13 @@ export const PAPERS: Paper[] = [
   "supervision": "supervised",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This paper examines how unequal amounts of training data affect machine learning systems used to identify unique authors in bibliographic records. Three different algorithms were trained on multiple datasets using varying ratios of positive and negative examples, such as coauthor names and title words. They found that increasing the amount of negative data can improve results slightly but sometimes makes performance worse. Some algorithms worked well even with equal amounts of both types of data, while others reached their best performance after a specific ratio of negative to positive data. The study suggests that using only part of the negative training data could increase computational efficiency without degrading much disambiguation performance.",
   "focus": "Published in Scientometrics, this paper studies how imbalanced training data affects machine learning approaches to author name disambiguation.",
   "borrow": "Its central concern transfers directly to ERBOT's classification stage: match/non-match imbalance is intrinsic to entity resolution, and training-set construction choices measurably change classifier behavior, so imbalance must be handled deliberately rather than ignored.",
   "fill": "The study is scoped to AND training data; comparing imbalance remedies — resampling, cost-sensitive learning, threshold tuning — head-to-head inside a full ER pipeline rather than for a single classifier remains open for us.",
   "correct": "Effects measured on bibliometric training sets may not transfer to entity types where the imbalance ratio and feature distributions differ by orders of magnitude.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 310,
@@ -12310,12 +12314,13 @@ export const PAPERS: Paper[] = [
   "supervision": "n/a",
   "dataType": "relational",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "Real-world data graphs often contain duplicate entries for entities like names or cities, which can lead to incorrect conclusions when visualized. D-Dupe is an interactive visualization tool designed to help users discover and resolve these duplicate nodes in a social network. It allows users to merge nodes or specify they are distinct based on underlying network structures, such as collaboration links. The tool uses machine learning algorithms to identify potential duplicates and highlights them visually for user inspection.",
   "focus": "D-Dupe is an interactive tool for entity resolution in social networks: it visualizes the network around candidate duplicates so that a human user can inspect the relational context and guide the resolution decisions (2006).",
   "borrow": "Showing reviewers the neighborhood around a candidate pair, not just the pair itself, is a model for ERBOT's clerical-review interface, particularly when relational evidence decides the case.",
   "fill": "Built for exploratory, human-driven resolution of modest networks, it leaves open how interactive review scales to millions of records and how reviewer decisions feed back into automated matching.",
   "correct": "Human-in-the-loop resolution does not scale and its outcomes depend on the individual reviewer; as a tool paper it offers a workflow rather than evidence about matching accuracy.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 410,
@@ -12762,12 +12767,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "multi-source",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "The paper addresses challenges in integrating information from different scientific research labs where datasets have different vocabularies. It focuses on two specific problems: attribute matching, which finds correspondences among distinct numeric features, and cluster matching, which finds matchings between patterns across datasets. The authors treat these problems together as a problem with multiple goals to solve the deadlock caused by circular causality between them. They describe a multi-objective simulated annealing algorithm to find the optimal solution and compare it with a genetic algorithm. The utility of this approach is demonstrated in experiments using synthetic and realistic datasets designed to simulate heterogeneous data from different sources.",
   "focus": "The paper addresses a circular dependency in entity resolution over heterogeneous sources: attribute matching (aligning which attributes correspond) seems to require knowing the entity clusters, while cluster matching requires the attribute alignment. It proposes discovering both simultaneously using multi-objective metaheuristics.",
   "borrow": "The joint-optimization framing is borrowable: ERBOT normally aligns schemas first and clusters second, but where schemas are heterogeneous, co-optimizing attribute alignment and clustering instead of fixing one before the other is an idea worth taking.",
   "fill": "Metaheuristic search over matching configurations is expensive; making simultaneous discovery practical at very large scale, and integrating it with a blocking-first pipeline, is left open for us.",
   "correct": "Metaheuristics carry no optimality guarantee and their runtime grows quickly with the candidate space, so the approach's value hinges on the chosen objective functions and on problem sizes well below web scale.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 425,
@@ -12823,12 +12829,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "structured",
   "scale": "small benchmark",
-  "abstract": "",
+  "abstract": "This paper addresses the problem of finding duplicate records within or across databases using unsupervised entity resolution methods, which rely on automated pipelines rather than human-made rules. The authors introduce a new method called GDWM that improves upon an existing framework named the Data Washing Machine (DWM). Their approach uses a two-step graph-based process to first group similar records into soft clusters and then refine them into precise entity clusters. Experiments on synthetic datasets show this new method offers significant speed improvements, higher precision, and better overall scores compared to the original implementation. The results suggest that using graph theory algorithms is useful for this type of data cleaning task even though they are not common in this field.",
   "focus": "This paper clusters records hierarchically over a similarity graph to perform entity resolution without labeled training data. It appears in the Springer volume Advances in Intelligent Systems and Computing.",
   "borrow": "Hierarchical graph clustering gives ERBOT an unsupervised clustering option whose dendrogram can be cut at different resolutions — useful when the right entity granularity is uncertain.",
   "fill": "Unsupervised hierarchical clustering still needs a stopping or cut criterion; learning or validating that criterion per dataset, and scaling the graph approach to very large data, is left open.",
   "correct": "Hierarchical methods are sensitive to chaining — a few bridging records can merge distinct entities — and in an unsupervised setting there are no labels to detect when this has happened.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 427,
@@ -13058,12 +13065,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "textual",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "Digital library users often struggle to find all papers by a specific author because different people share the same name, and this issue worsens as libraries grow. To solve this, the authors created a system that processes papers in batches first and then updates the results periodically for new additions. This system uses information like coauthors and research topics to guess which real-world author produced a new paper. Testing showed that new papers often share names with many existing papers, making it difficult to use old results, but their method is faster than current best methods while keeping high accuracy.",
   "focus": "Qian and colleagues study author name disambiguation in digital libraries that keep growing, where new publications arrive continuously and disambiguation must be updated rather than recomputed from scratch. The paper frames disambiguation as a dynamic problem over an evolving collection.",
   "borrow": "Incremental updating is exactly what a production ER pipeline needs between full runs; the paper's framing gives ERBOT a model for maintaining clusters as new records stream in.",
   "fill": "Dynamic methods are usually validated on library-scale bibliographic data; incremental ER for non-bibliographic records, including how cluster quality decays between refreshes, remains open for us.",
   "correct": "Incremental schemes trade global consistency for speed: early clustering mistakes get locked in and can compound as the library grows, a risk that periodic batch re-runs avoid.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 435,
@@ -13419,12 +13427,13 @@ export const PAPERS: Paper[] = [
   "supervision": "self-supervised",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "Researchers face difficulty training author name disambiguation algorithms because creating human-labeled data is laborious and simple matching methods often cause errors. This paper proposes a method to automatically generate labeled training data using features like email addresses, coauthor names, and references. It uses rules based on an external database to match name instances and clusters them until no further merging is possible. Testing on over 26,000 instances produced labeled data with high accuracy (pairwise F1 = 0.99). When used to train machine learning algorithms, the system successfully disambiguated 24K names in test data with performance between a pairwise F1 score of 0.90 and 0.92.",
   "focus": "Published in Scientometrics, this paper proposes an iterative clustering method that generates automatically labeled data for author name disambiguation, reducing the need for hand-labeled training examples.",
   "borrow": "The bootstrapping idea — cluster first, then harvest high-confidence clusters as training labels — is directly reusable for creating ERBOT classifier training data without manual annotation.",
   "fill": "Automatically generated labels inherit the clustering method's biases; validating the label quality against independent gold standards, and porting the bootstrapping scheme beyond bibliographic data, is left open.",
   "correct": "There is a circularity risk the approach must answer: a classifier trained on labels produced by a clustering algorithm can largely reproduce that algorithm's decisions, including its systematic errors, rather than correct them.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 447,
@@ -14913,12 +14922,13 @@ export const PAPERS: Paper[] = [
   "supervision": "unsupervised",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This paper addresses the problem of author name disambiguation, where ambiguity arises because personal names are not distinct enough and reporting is inconsistent. The authors evaluate simple unsupervised methods that use only last names and initials using simulated bibliographic datasets with known identities. Findings show that the first initial method correctly identifies 97% of authors across five diverse disciplines. A new hybrid method combining features of both simple approaches reduces incorrectly identified authors by 10-30% compared to the first initial method.",
   "focus": "Published in the Journal of Informetrics, this paper evaluates the accuracy of simple initials-based methods for author name disambiguation — the common practice of grouping author mentions by surname plus first or all initials.",
   "borrow": "It provides a quantified baseline for the cheapest possible name-grouping rule, i.e. the accuracy floor that any name-matching step in ERBOT should be required to beat.",
   "fill": "By scope it addresses initials rules only; how their error rates vary across fields, name cultures, and database sizes is a replication study that remains open for us to run.",
   "correct": "Accuracy figures for initials heuristics are tied to the bibliometric corpus studied; they say little about settings with richer metadata, and the method class itself conflates distinct people who share a surname and initials.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 497,
@@ -15274,12 +15284,13 @@ export const PAPERS: Paper[] = [
   "supervision": "n/a",
   "dataType": "structured",
   "scale": "n/a",
-  "abstract": "",
+  "abstract": "This paper addresses how confusion over author names in digital libraries can negatively affect research that analyzes authorship data. It evaluates how well the system resolves author name confusion in DBLP, a widely used digital library for computer science, by testing it on multiple labeled datasets compared to baseline algorithms. The study finds that DBLP assigns author names quite accurately overall, with performance measures around 0.90 or higher. However, the system performs well on large groups of ambiguous names but struggles to distinguish between different authors who share the exact same name. The competitive performance compared to other algorithms is likely due to a hybrid approach that combines automated methods with manual error correction.",
   "focus": "Published in Scientometrics, this paper evaluates author name disambiguation methods for digital libraries using DBLP, the computer-science bibliography, as its case study.",
   "borrow": "It identifies DBLP as a large, freely available testbed with usable ground truth for evaluating clustering-based disambiguation — a candidate benchmark for ERBOT's clustering stage.",
   "fill": "A single-library case study leaves open how the evaluation conclusions transfer to digital libraries with different name distributions, languages, and metadata completeness — a cross-library replication is work we could do.",
   "correct": "DBLP covers one discipline and has relatively clean, structured metadata, so accuracy measured there likely overstates what the same methods achieve on messier bibliographic sources.",
-  "verified": true
+  "verified": false,
+  "verifyNote": "Summary drafted by Olla (local AI) from the paper's open-access front pages and checked by Mas against the source text; not the publisher's verbatim abstract."
  },
  {
   "n": 509,
